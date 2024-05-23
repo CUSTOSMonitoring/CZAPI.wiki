@@ -52,3 +52,58 @@ Por lo general este archivo va a depender de la versión de la API y va a estar 
 > recupera los hosts con ids 25 y 32
 4. ZAPI-c ArchConf HostGet hostids=?
 > muestra la descripción de el parámetro 
+
+# Started
+
+## prerequisite 
+1. Update the console software:
+> sudo apt update<br>
+> sudo apt upgrade
+2. Clone/update the repository
+> git clone https://github.com/CUSTOSMonitoring/CZAPI.git<br>
+> git pull
+
+It is a relatively new repository with some drawbacks
+we need to execute 
+> chmod +x ZAPI <br>
+> mkdir Connections
+
+Install jq to process the result obtained from Zabbix:
+> sudo apt install jq
+
+### Initial setup
+**Every time we are going to use the application**
+To prepare the working environment, from the git directory execute:
+> . SetEnvironment
+
+#### In order to use the command it is necessary to generate a configuration or connection file
+
+For this:
+1. Go to the git Run directory 
+> . SetEnvironment
+2. Run ZAPI -C (it will take the default ZAPI.zapi file)
+3. Select _7) Description_
+> Enter a description
+4. Select 12) URL
+> Enter the URL of the Zabbix Frontend (Ex: http://192.168.3.129, http://micia.zabbix.com.uy)
+5.API Token
+> Generate an API token in the Zabbix Frontend 
+> Select _14) authtoken_
+> Enter the token
+6. Select the file 
+> _5) DEF_FUNC_ 
+Generally this file will depend on the version of the API and will be (suggestion) in Definitions/NroVers/APIDefFunc.json
+> Idem _15) format_ (Definitions/NroVers/TradZAPI.json) and _16) library_ (Definitions/NroVers/lib)
+7. Select 1) EXIT and follow the instructions
+
+### Calling functions
+
+1. ZAPI-c ArchConf `<TAB><TAB>`
+> -c tells it from which file to read the FE address and other things that we configured in the initial configuration
+> autocomplete will give us the possible flags and the defined functions
+2. ZAPI-c ArchConf HostGet `<TAB><TAB>`
+> autocomplete will give us the parameters that we can pass to the function
+3. ZAPI-c ArchConf HostGet hostids=25,32
+> retrieves hosts with ids 25 and 32
+4. ZAPI-c ArchConf HostGet hostids=?
+> shows the description of the parameter
